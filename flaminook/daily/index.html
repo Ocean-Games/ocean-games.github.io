@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flaminook Daily: a free daily logic puzzle, star battle with flamingos</title>
+<meta name="description" content="A free daily logic puzzle: one flamingo in every row, column and lagoon, none touching. A star battle with a twist, new every day and the same for everyone.">
+<link rel="canonical" href="https://ocean-games.github.io/flaminook/daily/">
+<meta name="theme-color" content="#9FDCFF">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ocean Games">
+<meta property="og:title" content="Flaminook Daily: a new flamingo logic puzzle every day">
+<meta property="og:description" content="One flamingo in every row, column and lagoon, none touching, and every bird looks toward the next. Same puzzle for everyone, new at midnight.">
+<meta property="og:url" content="https://ocean-games.github.io/flaminook/daily/">
+<meta property="og:image" content="https://ocean-games.github.io/flaminook/daily/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Flamingos standing on a board of blue, pink and white lagoons">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Flaminook Daily: a new flamingo logic puzzle every day">
+<meta name="twitter:description" content="One flamingo in every row, column and lagoon, none touching. Same puzzle for everyone, new at midnight.">
+<meta name="twitter:image" content="https://ocean-games.github.io/flaminook/daily/og.png">
+<link rel="preload" href="fonts/display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/body.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/body_bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Flaminook Daily",
+  "url": "https://ocean-games.github.io/flaminook/daily/",
+  "description": "A daily logic puzzle in the browser: place one flamingo in every row, column and lagoon, with no two touching. Every flamingo looks toward the next one. A new puzzle every day at local midnight, the same for everyone.",
+  "genre": ["Puzzle", "Logic puzzle"],
+  "gamePlatform": "Web browser",
+  "applicationCategory": "Game",
+  "operatingSystem": "Any",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "image": "https://ocean-games.github.io/flaminook/daily/og.png",
+  "publisher": { "@type": "Organization", "name": "Ocean Games", "url": "https://ocean-games.github.io/" },
+  "author": { "@type": "Organization", "name": "Ocean Games", "url": "https://ocean-games.github.io/" }
+}
+</script>
+</head>
+<body>
+<main>
+<section id="game" aria-label="Today's puzzle">
+  <canvas id="world" aria-hidden="true"></canvas>
+  <div id="top" class="block">
+    <div class="row top-row">
+      <button id="help-open" class="round" type="button" aria-label="How to play"><svg data-mark="Info"></svg></button>
+      <div class="pebble figures">
+        <div class="figure"><span class="name">Flaminook Daily</span><span class="value" id="day-no">#1</span></div>
+        <div class="figure"><span class="name">Time</span><span class="value" id="time">0:00</span></div>
+      </div>
+      <button id="settings-open" class="round" type="button" aria-label="Settings"><svg data-mark="Settings"></svg></button>
+    </div>
+    <div class="row counts">
+      <div class="pebble heads" id="heads" role="img" aria-label="0 of 6 flamingos"><canvas aria-hidden="true"></canvas></div>
+      <div class="pebble hearts" id="hearts" role="img" aria-label="3 of 3 hearts"></div>
+    </div>
+  </div>
+  <div id="rules" class="block cards" aria-label="The rules">
+    <div class="pebble rule"><canvas aria-hidden="true"></canvas><span>One per lagoon</span></div>
+    <div class="pebble rule"><canvas aria-hidden="true"></canvas><span>One per line</span></div>
+    <div class="pebble rule"><canvas aria-hidden="true"></canvas><span>Never touching</span></div>
+    <div class="pebble rule"><canvas aria-hidden="true"></canvas><span>Looks to the next</span></div>
+  </div>
+  <div id="speech" class="block pebble speech" hidden><svg data-mark="Hint"></svg><p></p></div>
+  <div id="tools" class="block tools">
+    <button class="tool" id="clear" type="button"><span class="ball"><svg data-mark="Trash"></svg></span><span class="label">Clear</span></button>
+    <button class="tool" id="call" type="button" aria-label="Call: land one right flamingo"><span class="ball"><canvas aria-hidden="true"></canvas></span><span class="badge">1</span><span class="label">Call</span></button>
+    <button class="tool" id="hint" type="button"><span class="ball"><svg data-mark="Hint"></svg></span><span class="badge">3</span><span class="label">Hint</span></button>
+    <button class="tool" id="labels" type="button" aria-pressed="false" aria-label="Row and column labels"><span class="ball"><svg data-mark="Grid"></svg></span><span class="label">Labels</span></button>
+  </div>
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <div id="board" tabindex="0" role="application" aria-label="Board. Arrow keys move, Space crosses out, Enter places a flamingo." aria-describedby="keys"></div>
+  <div id="notice" class="block pebble notice" hidden><p></p><button type="button" class="big small accent"><span>Play it</span></button></div>
+  <div id="won" class="block card pebble" role="dialog" aria-labelledby="won-title">
+    <h2 id="won-title">Puzzle #1 solved</h2>
+    <div class="figures-row">
+      <div class="figure large"><span class="name">Time</span><span class="value" id="won-time">0:00</span></div>
+      <div class="figure large"><span class="name">Streak</span><span class="value" id="won-streak">1</span></div>
+      <div class="hearts" id="won-hearts" role="img"></div>
+    </div>
+    <p class="next" id="won-next">Next puzzle in 0:00:00</p>
+    <div class="buttons">
+      <button id="share" class="big accent" type="button"><svg data-mark="Share"></svg><span>Share</span></button>
+    </div>
+    <p class="more"><a id="won-android" href="https://ocean-games.github.io/flaminook/?daily" rel="noopener">Unlimited levels in the Android game</a></p>
+  </div>
+  <div id="lost" class="block card pebble" role="dialog" aria-labelledby="lost-title">
+    <div class="lost-row"><h2 id="lost-title">So close</h2><p class="found"><canvas aria-hidden="true"></canvas><span id="lost-found">0 of 6 found</span></p></div>
+    <p class="next">Your time so far stays on the clock. The board starts again with three hearts.</p>
+    <div class="buttons"><button id="retry" class="big accent" type="button"><span>Try again</span></button></div>
+  </div>
+  <div id="help" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="pebble panel">
+      <h2 id="help-title">How to play</h2>
+      <ol class="rules-list">
+        <li><canvas aria-hidden="true"></canvas><span>Every outlined lagoon gets exactly one flamingo.</span></li>
+        <li><canvas aria-hidden="true"></canvas><span>Every row and every column gets exactly one flamingo.</span></li>
+        <li><canvas aria-hidden="true"></canvas><span>Flamingos never touch, not even at the corners.</span></li>
+        <li><canvas aria-hidden="true"></canvas><span>Every flamingo looks to the side where the one in the next row stands.</span></li>
+      </ol>
+      <p class="controls"><b>Tap</b> a square to cross it out, <b>swipe</b> to cross out several, <b>double-tap</b> to place a flamingo. Tap a flamingo to see where it looks.</p>
+      <p class="controls keys" id="keys">Keys: arrows move, Space crosses out, Enter places, H hint, C clear, F call.</p>
+      <button id="help-close" class="big accent" type="button"><svg data-mark="Play"></svg><span>Play</span></button>
+    </div>
+  </div>
+  <div id="settings" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="pebble panel">
+      <div class="sheet-head"><h2 id="settings-title">Settings</h2><button id="settings-close" class="round" type="button" aria-label="Close"><svg data-mark="Close"></svg></button></div>
+      <label class="switch"><span>Sound</span><input type="checkbox" id="set-sound" checked></label>
+      <label class="switch"><span>Music</span><input type="checkbox" id="set-music"></label>
+      <label class="switch"><span>Hold to place<small>Hold a square to place a flamingo. Quick taps only cross out.</small></span><input type="checkbox" id="set-hold"></label>
+      <label class="switch"><span>Row and column labels</span><input type="checkbox" id="set-labels"></label>
+      <button id="settings-help" class="line" type="button">How to play</button>
+      <p class="privacy">No account, no cookies, no tracking. Your times and streak stay in this browser.</p>
+    </div>
+  </div>
+  <p id="live" class="sr" aria-live="polite"></p>
+  <noscript><p class="noscript">Flaminook Daily needs JavaScript to draw the board.</p></noscript>
+</section>
+
+<article id="about">
+  <header>
+    <h1>Flaminook Daily</h1>
+    <p class="lead">A new flamingo logic puzzle every day, the same for everyone. A star battle you can finish in a few minutes, with one twist: every flamingo looks toward the next one.</p>
+  </header>
+
+  <h2>How to play</h2>
+  <ol>
+    <li>Every outlined lagoon gets exactly one flamingo.</li>
+    <li>Every row and every column gets exactly one flamingo.</li>
+    <li>Flamingos never touch, not even at the corners.</li>
+    <li>Every flamingo looks to the side where the one in the next row stands. The bird in the bottom row looks at you.</li>
+  </ol>
+  <p>Two flamingos already stand on the board when you start. Tap a square to cross it out, swipe to cross out a whole line, and double-tap where a flamingo belongs, or hold there if you switch that on in the settings. Tap a standing flamingo and it shows you the squares it looks at.</p>
+  <p>Place a bird on a square that a standing bird already rules out, and it just hops back: that costs nothing. A real mistake costs one of three hearts, and the board shows you why. Hints light up the next logical step and say why in one line, and Call lands one right flamingo for you, once per try.</p>
+  <p>On a keyboard, the arrow keys move around the board, Space crosses out, Enter places a flamingo, H asks for a hint, F calls a flamingo, C clears your crosses or brings them back, and L shows the row and column names.</p>
+
+  <h2>Like a star battle, with birds that point the way</h2>
+  <p>If you know Star Battle or LinkedIn's Queens, you know the base: one in every row, column and region, and none touching, not even diagonally. Flaminook Daily adds birds that already stand and the looking rule. Each flamingo you find tells you which side the next row's bird is on, so every find hands you a fresh clue.</p>
+  <p>Every puzzle has exactly one solution and can be solved step by step without guessing. The page checks every board before you see it, and a second, separate solver has checked the first 425 days.</p>
+  <p>Stuck on a step? Our guide <a href="https://ocean-games.github.io/how-to-solve-star-battle/">How to solve a star battle puzzle without guessing</a> shows the moves that solve these boards.</p>
+
+  <h2>A new puzzle every day at midnight</h2>
+  <p>The puzzle changes at midnight where you are. Boards grow through the week, from 6 by 6 on Monday to 9 by 9 on Sunday, and the first week starts with the easiest. Your browser works out the day's board by itself, so everybody gets the same one, with no server and no account.</p>
+  <p>Solve it, then share your time, your hearts and your streak with a row of emoji that gives nothing away.</p>
+
+  <h2>Want more?</h2>
+  <p><a href="https://ocean-games.github.io/flaminook/?daily" rel="noopener">Unlimited levels in the Android game</a>: Flaminook brings levels that never run out, water lilies, twin lagoons and winding rivers. It has no ads and plays offline.</p>
+
+  <h2>Questions</h2>
+  <h3>Is it free?</h3>
+  <p>Yes. There are no ads, no payments and nothing to sign up for.</p>
+  <h3>Do you track me?</h3>
+  <p>No. The page sets no cookies, loads nothing from other sites and sends nothing anywhere. Your times, your streak and today's board are kept in your browser's own storage, and nowhere else.</p>
+  <h3>When does the next puzzle come?</h3>
+  <p>At midnight in your own time zone. The page shows a countdown when you have solved today's.</p>
+  <h3>Does it work offline?</h3>
+  <p>Once the page has loaded, the puzzle needs no connection: the board is worked out in your browser. Leave the tab open and it even brings the next puzzle at midnight. To open the page again later, you need to be online.</p>
+</article>
+
+<footer>
+  <p>Made by Ocean Games, a small studio in India. Fonts: Baloo 2 and Nunito, under the <a href="fonts/OFL.txt">SIL Open Font License</a>.</p>
+</footer>
+<script src="game.js"></script>
+</body>
+</html>

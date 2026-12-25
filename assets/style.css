@@ -83,6 +83,11 @@ a:hover{text-decoration-thickness:.16em}
 @media (prefers-color-scheme:dark){.sea .button{background:var(--button);color:var(--button-ink)}}
 .to-foam{height:3rem;background:var(--page);-webkit-mask:var(--wave) repeat-x 4rem 0/20rem 100%;mask:var(--wave) repeat-x 4rem 0/20rem 100%;margin-bottom:-1px}
 
+.daily{display:grid;grid-template-columns:5.5rem minmax(0,1fr) auto;gap:1rem 1.5rem;align-items:center;margin-block:2rem 0}
+.daily img{width:100%;border-radius:1.3rem}
+.daily h2{font-size:clamp(1.75rem,3vw,2.3rem)}
+.daily p{margin:.3rem 0 0}
+
 .band{padding-block:3rem 1rem}
 .band>h2{margin-bottom:.5rem}
 .band>p{max-width:42rem;color:var(--soft)}
@@ -197,6 +202,8 @@ article>.wide figcaption{max-width:42rem;margin-inline:auto}
   .hero div{padding-bottom:0}
   .fin{width:min(78%,19rem);margin:1.5rem auto 0;translate:0 1rem}
   .lead{grid-template-columns:1fr;padding-bottom:3rem}
+  .daily{grid-template-columns:4.6rem minmax(0,1fr);margin-block-start:1.2rem}
+  .daily .button{grid-column:1/-1;justify-self:start}
   .tile{height:16.5rem}
   .head{grid-template-columns:1fr;gap:0}
   .head>div{padding-block:1rem 1.6rem}

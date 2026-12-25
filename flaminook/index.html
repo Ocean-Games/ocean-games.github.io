@@ -5,7 +5,7 @@
 <script>
 // Links in our posts and games end in ?threads, ?share and so on. They go straight on to Google Play.
 (function(){
-  var from={"threads": ["threads", "social"], "x": ["x", "social"], "instagram": ["instagram", "social"], "youtube": ["youtube", "social"], "itchio": ["itchio", "social"], "discord": ["discord", "social"], "snapchat": ["snapchat", "social"], "reddit": ["reddit", "social"], "reels": ["reels", "social"], "shorts": ["shorts", "social"], "tiktok": ["tiktok", "social"], "facebook": ["facebook", "social"], "pinterest": ["pinterest", "social"], "telegram": ["telegram", "social"], "whatsapp": ["whatsapp", "social"], "email": ["email", "social"], "press": ["press", "social"], "itch": ["itchio", "social"], "share": ["share", "app"]};
+  var from={"threads": ["threads", "social"], "x": ["x", "social"], "bluesky": ["bluesky", "social"], "instagram": ["instagram", "social"], "youtube": ["youtube", "social"], "itchio": ["itchio", "social"], "discord": ["discord", "social"], "snapchat": ["snapchat", "social"], "reddit": ["reddit", "social"], "reels": ["reels", "social"], "shorts": ["shorts", "social"], "tiktok": ["tiktok", "social"], "facebook": ["facebook", "social"], "pinterest": ["pinterest", "social"], "telegram": ["telegram", "social"], "whatsapp": ["whatsapp", "social"], "email": ["email", "social"], "press": ["press", "social"], "itch": ["itchio", "social"], "share": ["share", "app"], "daily": ["daily", "game"]};
   var key=location.search.slice(1).split("&").map(function(p){return p.split("=")[0].toLowerCase()}).find(function(k){return Object.prototype.hasOwnProperty.call(from,k)});
   if(!key)return;
   var to="https://play.google.com/store/apps/details?id=app.nabeelmehar.flaminook&referrer=utm_source%3DSOURCE%26utm_medium%3DMEDIUM%26utm_campaign%3Dflaminook".replace("SOURCE",from[key][0]).replace("MEDIUM",from[key][1]);
@@ -109,6 +109,7 @@
 <h1>Flaminook</h1>
 <p>A flamingo logic puzzle for Android, free on Google Play.</p>
 <a class="button big" id="get" href="https://play.google.com/store/apps/details?id=app.nabeelmehar.flaminook&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dsocial%26utm_campaign%3Dflaminook">Get it on Google Play</a>
+<a class="button big second" href="../flaminook/daily/">Play today’s puzzle in your browser</a>
 </div>
 </header>
 <main id="main">
