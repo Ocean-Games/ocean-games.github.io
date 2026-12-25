@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Play Mattopolis free in your browser. Drop each floor onto the tower, trim as little as you can, and build a town. No download, no sign-up, no ads.">
+<meta name="theme-color" content="#22324A">
+<title>Mattopolis: play the tower stacking game in your browser</title>
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="preload" href="fonts/display.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="canonical" href="https://ocean-games.github.io/mattopolis/play/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ocean Games">
+<meta property="og:title" content="Mattopolis: play the tower stacking game in your browser">
+<meta property="og:description" content="Play Mattopolis free in your browser. Drop each floor onto the tower, trim as little as you can, and build a town. No download, no sign-up, no ads.">
+<meta property="og:url" content="https://ocean-games.github.io/mattopolis/play/">
+<meta property="og:image" content="https://ocean-games.github.io/assets/og/mattopolis-play.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mattopolis: a small town of finished towers on one plot, some with red roofs and some with roof gardens">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/* The way back to the game's page. It shows only on the first screen, so it's never in the way of a round. */
+.back { display: none; position: fixed; z-index: 2; left: max(calc(12 * var(--u)), env(safe-area-inset-left)); top: max(calc(12 * var(--u)), env(safe-area-inset-top)); min-height: 44px; align-items: center; padding: 0 16px; background: var(--surface); color: var(--ink); font: 700 16px/1 var(--body); text-decoration: none; }
+.back:hover { text-decoration: underline; }
+.back:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+body:has(.title-sheet) .back { display: flex; }
+@media (max-aspect-ratio: 5/4) { .back { top: calc(max(calc(12 * var(--u)), env(safe-area-inset-top)) + 116 * var(--u)); } }
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": [
+    "VideoGame",
+    "WebApplication"
+   ],
+   "@id": "https://ocean-games.github.io/mattopolis/play/#game",
+   "name": "Mattopolis",
+   "url": "https://ocean-games.github.io/mattopolis/play/",
+   "description": "Play Mattopolis free in your browser. Drop each floor onto the tower, trim as little as you can, and build a town. No download, no sign-up, no ads.",
+   "image": "https://ocean-games.github.io/assets/og/mattopolis-play.jpg",
+   "gamePlatform": "Web browser",
+   "applicationCategory": "GameApplication",
+   "operatingSystem": "Any",
+   "browserRequirements": "Requires JavaScript",
+   "inLanguage": "en",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://ocean-games.github.io/#studio",
+    "name": "Ocean Games",
+    "url": "https://ocean-games.github.io/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ocean-games.github.io/assets/logo-512.png",
+     "width": 512,
+     "height": 512
+    },
+    "sameAs": [
+     "https://play.google.com/store/apps/developer?id=Ocean+Games+7",
+     "https://www.youtube.com/channel/UClB1nKQ6X0Fm8PBXRbF9i8A",
+     "https://www.instagram.com/ocean_games_studio/"
+    ]
+   },
+   "sameAs": "https://ocean-games.github.io/mattopolis/"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Ocean Games",
+     "item": "https://ocean-games.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Mattopolis",
+     "item": "https://ocean-games.github.io/mattopolis/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Play in your browser",
+     "item": "https://ocean-games.github.io/mattopolis/play/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<canvas id="scene" aria-label="Building site: press to drop the floor"></canvas>
+<div id="ui"></div>
+<a class="back" href="../">About Mattopolis</a>
+<noscript><p class="noscript">Mattopolis needs JavaScript to run.</p></noscript>
+<script src="game.js"></script>
+</body>
+</html>

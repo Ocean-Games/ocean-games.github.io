@@ -1,0 +1,640 @@
+/* Mattopolis for the browser. Sizes are in units of --u, set by the game from the window, so 1u is one dp on the
+   Android game and everything keeps its proportions from a phone to a 1080p screen. */
+
+@font-face {
+  font-family: "Saira Stencil One";
+  src: url("fonts/display.ttf") format("truetype");
+  font-weight: 700;
+  font-display: block;
+}
+@font-face {
+  font-family: "Barlow";
+  src: url("fonts/body.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow";
+  src: url("fonts/body_bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --u: 1px;
+  --b: calc(4 * var(--u));
+  --background: #22324a;
+  --surface: #18253a;
+  --ink: #ffffff;
+  --muted: #c3cfe0;
+  --accent: #ffc83d;
+  --accent2: #ff9478;
+  --on-accent: #1e2420;
+  --line: rgba(255, 255, 255, 0.7);
+  --display: "Saira Stencil One", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --body: "Barlow", "Helvetica Neue", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--background);
+  color: var(--ink);
+  font-family: var(--body);
+  font-synthesis: none;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: none;
+  overscroll-behavior: none;
+  -webkit-touch-callout: none;
+  -webkit-text-size-adjust: 100%;
+}
+
+#scene {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: pointer;
+}
+
+#ui {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  pointer-events: auto;
+}
+button:focus {
+  outline: none;
+}
+button:focus-visible {
+  outline: calc(2 * var(--u)) solid var(--accent);
+  outline-offset: calc(2 * var(--u));
+}
+
+.noscript {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  font: 400 18px/1.4 var(--body);
+}
+
+/* Layout */
+
+.column {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: calc(440 * var(--u));
+  padding: calc(12 * var(--u));
+  padding-top: max(calc(12 * var(--u)), env(safe-area-inset-top));
+  padding-bottom: max(calc(12 * var(--u)), env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.screen-jobs .column,
+.screen-settings .column,
+.screen-town .column {
+  align-items: stretch;
+}
+.top,
+.bottom {
+  width: 100%;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.middle {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 0;
+}
+.overlay-host {
+  position: absolute;
+  inset: 0;
+}
+
+/* A flat sheet with a ruled border and the corner marks of a drawing's title block. */
+
+.sheet {
+  position: relative;
+  background: var(--surface);
+}
+.sheet::before,
+.sheet::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.sheet::before {
+  inset: calc(3.5 * var(--u));
+  border: var(--u) solid var(--line);
+}
+.sheet::after {
+  --m: calc(10 * var(--u));
+  --t: calc(3 * var(--u));
+  --i: calc(4 * var(--u));
+  --o: calc(2.5 * var(--u));
+  inset: 0;
+  background:
+    linear-gradient(var(--line), var(--line)) left var(--i) top var(--o) / var(--m) var(--t) no-repeat,
+    linear-gradient(var(--line), var(--line)) left var(--o) top var(--i) / var(--t) var(--m) no-repeat,
+    linear-gradient(var(--line), var(--line)) right var(--i) top var(--o) / var(--m) var(--t) no-repeat,
+    linear-gradient(var(--line), var(--line)) right var(--o) top var(--i) / var(--t) var(--m) no-repeat,
+    linear-gradient(var(--line), var(--line)) left var(--i) bottom var(--o) / var(--m) var(--t) no-repeat,
+    linear-gradient(var(--line), var(--line)) left var(--o) bottom var(--i) / var(--t) var(--m) no-repeat,
+    linear-gradient(var(--line), var(--line)) right var(--i) bottom var(--o) / var(--m) var(--t) no-repeat,
+    linear-gradient(var(--line), var(--line)) right var(--o) bottom var(--i) / var(--t) var(--m) no-repeat;
+}
+
+.title-sheet {
+  width: 100%;
+  padding: calc(14 * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hud {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+.hud .score {
+  min-width: calc(150 * var(--u));
+  padding: calc(8 * var(--u)) calc(18 * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.hud > .corner {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+.row > .corner {
+  padding: calc(4 * var(--u));
+}
+
+.note {
+  margin-top: calc(8 * var(--u));
+  padding: calc(8 * var(--u)) calc(16 * var(--u));
+  white-space: nowrap;
+}
+
+.start {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.start .wide {
+  min-width: calc(200 * var(--u));
+}
+.start .row {
+  margin-top: calc(14 * var(--u));
+  width: 100%;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--u));
+}
+.result .row,
+.popup-sheet .row {
+  width: 100%;
+  align-items: stretch;
+}
+
+.hint {
+  padding: calc(14 * var(--u));
+  text-align: center;
+}
+
+.result {
+  width: 100%;
+  padding: calc(14 * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(6 * var(--u));
+  text-align: center;
+  pointer-events: auto;
+}
+
+.pause {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pause-sheet {
+  margin: calc(32 * var(--u));
+  width: 100%;
+  max-width: calc(320 * var(--u));
+  padding: calc(20 * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(12 * var(--u));
+  pointer-events: auto;
+}
+
+/* Town, Jobs and Settings */
+
+.header {
+  width: 100%;
+  padding: calc(8 * var(--u));
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+.header-title {
+  margin-left: calc(8 * var(--u));
+  font-size: calc(26.4 * var(--u));
+}
+.residents-host {
+  display: flex;
+  justify-content: center;
+  flex: none;
+}
+.residents {
+  margin-top: calc(8 * var(--u));
+  padding: calc(10 * var(--u)) calc(18 * var(--u));
+}
+.town-area {
+  flex: 1;
+  min-height: 0;
+}
+.district-host {
+  flex: none;
+}
+.district {
+  width: 100%;
+  padding: calc(6 * var(--u));
+  display: flex;
+  align-items: center;
+}
+.popup {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: auto;
+}
+.popup-sheet {
+  margin: calc(12 * var(--u));
+  margin-bottom: max(calc(12 * var(--u)), env(safe-area-inset-bottom));
+  width: 100%;
+  max-width: calc(416 * var(--u));
+  padding: calc(18 * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(8 * var(--u));
+}
+.scroll {
+  flex: 1;
+  min-height: 0;
+  margin-top: calc(8 * var(--u));
+  overflow-y: auto;
+  pointer-events: auto;
+  touch-action: pan-y;
+  scrollbar-width: thin;
+  scrollbar-color: var(--muted) transparent;
+}
+.screen-settings .scroll {
+  flex: 0 1 auto;
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: calc(8 * var(--u));
+}
+.jobs {
+  padding: calc(14 * var(--u));
+  display: flex;
+  flex-direction: column;
+  gap: calc(8 * var(--u));
+}
+.job-line {
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--u));
+}
+.bar {
+  margin-top: calc(4 * var(--u));
+  height: calc(6 * var(--u));
+  background: rgba(195, 207, 224, 0.35);
+  border-radius: calc(3 * var(--u));
+  overflow: hidden;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+.materials {
+  padding: calc(10 * var(--u));
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: calc(8 * var(--u));
+}
+.tile {
+  padding: calc(4 * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border-radius: calc(4 * var(--u));
+}
+.tile.chosen {
+  outline: calc(3 * var(--u)) solid var(--accent);
+  outline-offset: calc(-3 * var(--u));
+}
+.tile:disabled {
+  cursor: default;
+}
+.preview {
+  position: relative;
+  width: 100%;
+  height: calc(70 * var(--u));
+}
+.preview canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.preview .lock {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--ink);
+}
+.tile .name {
+  min-height: 2.6em;
+  display: flex;
+  align-items: center;
+}
+.settings {
+  padding: calc(10 * var(--u));
+}
+.switch-row {
+  width: 100%;
+  min-height: calc(60 * var(--u));
+  padding-right: calc(12 * var(--u));
+  display: flex;
+  align-items: center;
+  gap: calc(16 * var(--u));
+  text-align: left;
+}
+.words {
+  flex: 1;
+  padding: calc(8 * var(--u)) 0;
+}
+.detail {
+  font: 400 calc(14 * var(--u)) / 1.3 var(--body);
+  color: rgba(255, 255, 255, 0.75);
+}
+.switch {
+  position: relative;
+  flex: none;
+  width: calc(52 * var(--u));
+  height: calc(32 * var(--u));
+  border-radius: calc(16 * var(--u));
+  border: calc(2 * var(--u)) solid rgba(255, 255, 255, 0.6);
+}
+.switch i {
+  position: absolute;
+  top: 50%;
+  left: calc(6 * var(--u));
+  width: calc(16 * var(--u));
+  height: calc(16 * var(--u));
+  margin-top: calc(-8 * var(--u));
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+  transition: left 0.15s, width 0.15s, height 0.15s, margin 0.15s;
+}
+.switch.on {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.switch.on i {
+  left: calc(22 * var(--u));
+  width: calc(24 * var(--u));
+  height: calc(24 * var(--u));
+  margin-top: calc(-12 * var(--u));
+  background: var(--on-accent);
+}
+
+/* A strip of masking tape with ragged short ends. */
+
+.tape {
+  position: relative;
+  min-height: calc(52 * var(--u));
+  padding: calc(10 * var(--u)) calc(14 * var(--u));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font: 700 calc(18.4 * var(--u)) / 1.2 var(--display);
+  color: var(--on-accent);
+  background: var(--accent);
+  clip-path: polygon(
+    var(--b) 0,
+    calc(100% - var(--b)) 0,
+    calc(100% - 0.2 * var(--b)) 12.5%,
+    calc(100% - var(--b)) 25%,
+    100% 37.5%,
+    calc(100% - var(--b)) 50%,
+    calc(100% - 0.4 * var(--b)) 62.5%,
+    calc(100% - var(--b)) 75%,
+    calc(100% - 0.2 * var(--b)) 87.5%,
+    calc(100% - var(--b)) 100%,
+    var(--b) 100%,
+    calc(0.25 * var(--b)) 87.5%,
+    var(--b) 75%,
+    calc(0.5 * var(--b)) 62.5%,
+    var(--b) 50%,
+    0 37.5%,
+    var(--b) 25%,
+    calc(0.25 * var(--b)) 12.5%
+  );
+  transition: transform 0.08s;
+}
+.tape.plain {
+  background: var(--ink);
+}
+.tape::after {
+  content: "";
+  position: absolute;
+  left: calc(2 * var(--b));
+  right: calc(2 * var(--b));
+  top: 20%;
+  height: var(--u);
+  background: rgba(30, 36, 32, 0.12);
+}
+.tape:active {
+  transform: scale(0.93);
+}
+.tape:focus-visible {
+  outline: none;
+  filter: drop-shadow(0 0 calc(3 * var(--u)) var(--ink));
+}
+.grow {
+  flex: 1;
+}
+.grow-more {
+  flex: 1.6;
+}
+.full {
+  width: 100%;
+}
+
+.mark {
+  width: calc(48 * var(--u));
+  height: calc(48 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  flex: none;
+}
+.mark:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.mark:active:not(:disabled) {
+  transform: scale(0.9);
+}
+.icon {
+  width: calc(24 * var(--u));
+  height: calc(24 * var(--u));
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.icon.small {
+  width: calc(22 * var(--u));
+  height: calc(22 * var(--u));
+}
+.icon.accent {
+  color: var(--accent);
+}
+
+.store {
+  margin-top: calc(6 * var(--u));
+  padding: calc(8 * var(--u)) calc(14 * var(--u));
+  font: 700 calc(14 * var(--u)) / 1.3 var(--body);
+  color: var(--ink);
+  border: var(--u) solid var(--line);
+  text-decoration: none;
+  pointer-events: auto;
+}
+.store:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Type, after ui/Theme.kt */
+
+.display {
+  font: 700 calc(52 * var(--u)) / 1.02 var(--display);
+  text-align: center;
+}
+.display.fit {
+  width: 100%;
+  height: calc(56 * var(--u));
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.title {
+  font: 700 calc(32 * var(--u)) / 1.1 var(--display);
+}
+.heading {
+  font: 700 calc(22 * var(--u)) / 1.2 var(--display);
+}
+.body {
+  font: 400 calc(16 * var(--u)) / 1.45 var(--body);
+}
+.label {
+  font: 700 calc(14 * var(--u)) / 1.3 var(--body);
+}
+.number {
+  font: 700 calc(48 * var(--u)) / 1 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+.muted {
+  color: var(--muted);
+}
+.accent {
+  color: var(--accent);
+}
+.center {
+  text-align: center;
+}
+.heading.grow {
+  flex: 1;
+}
+
+.run {
+  margin-top: calc(4 * var(--u));
+  width: calc(116 * var(--u));
+  height: calc(10 * var(--u));
+  display: flex;
+}
+.run i {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+.run i::before {
+  content: "";
+  width: 76%;
+  height: 100%;
+  box-shadow: inset 0 0 0 calc(1.5 * var(--u)) var(--muted);
+}
+.run i.on::before {
+  background: var(--accent);
+  box-shadow: none;
+}
