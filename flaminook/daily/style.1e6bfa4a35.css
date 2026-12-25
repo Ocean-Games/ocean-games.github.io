@@ -1,0 +1,1038 @@
+/* Flaminook Daily. The game section is laid out in dp of the Android game: main.js places each block in CSS pixels
+   and scales it by --u, so a block's own sizes below are dp. The article under the game is an ordinary page. */
+
+@font-face {
+  font-family: "Baloo 2";
+  src: url("fonts/display.e362cac2fd.woff2") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nunito";
+  src: url("fonts/body.4c08d7a6e1.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nunito";
+  src: url("fonts/body_bold.2a61f1250d.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --ink: #16306b;
+  --muted: #46608f;
+  --accent: #d81b66;
+  --accent2: #1464e0;
+  --surface: #ffffff;
+  --display: "Baloo 2", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
+  --body: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --pebble: linear-gradient(#fff 0%, #fff 50%, #dcebfc 100%);
+  --pebble-shadow: 0 3px 0 #a9c9ec, 0 5.7px 0 rgba(22, 48, 107, 0.13), 0 7.5px 0 1.5px rgba(22, 48, 107, 0.07);
+  color-scheme: light;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: #ffdceb;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--body);
+  font-synthesis: none;
+  background: linear-gradient(#9fdcff 0, #d3f0ff 40vh, #f2fbff 75vh, #fff6fa 100vh, #ffdceb 140vh, #ffdceb 100%);
+}
+
+/* The game fills the first screen; the page scrolls on to the article. */
+#game {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 320px;
+  overflow: hidden;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  --u: 1;
+}
+
+#world,
+#stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#stage {
+  pointer-events: none;
+}
+
+#board {
+  position: absolute;
+  touch-action: none;
+  outline: none;
+  cursor: pointer;
+  border-radius: 12px;
+}
+
+#board:focus-visible {
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9), 0 0 0 6px var(--accent2);
+}
+
+.block {
+  position: absolute;
+  transform-origin: 0 0;
+}
+
+.pebble {
+  background: var(--pebble);
+  border-radius: 22px;
+  box-shadow: var(--pebble-shadow);
+}
+
+.rim-accent {
+  box-shadow: inset 0 0 0 1.5px var(--accent), 0 0 0 1.5px var(--accent), var(--pebble-shadow);
+}
+
+.rim-accent2 {
+  box-shadow: inset 0 0 0 1.5px var(--accent2), 0 0 0 1.5px var(--accent2), var(--pebble-shadow);
+}
+
+svg {
+  display: block;
+  overflow: visible;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible + .knob {
+  outline: 3px solid var(--accent2);
+  outline-offset: 3px;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+/* The top: round buttons and the figures between them, then the birds found and the hearts. */
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.top-row {
+  height: 48px;
+}
+
+.counts {
+  height: 34px;
+  align-items: stretch;
+}
+
+.figures {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 20px;
+  border-radius: 22px;
+}
+
+.figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 56px;
+}
+
+.figure .name {
+  font: 700 12px/14px var(--body);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.figure .value {
+  font: 800 20px/22px var(--display);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.figure.large .value {
+  font-size: 26px;
+  line-height: 30px;
+}
+
+.heads {
+  border-radius: 17px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+}
+
+.heads canvas {
+  display: block;
+}
+
+.hearts {
+  border-radius: 17px;
+  padding: 0 11px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.hearts svg {
+  width: 20px;
+  height: 20px;
+}
+
+.hearts .gone {
+  color: #bfd6ef;
+}
+
+.hearts .left {
+  color: var(--accent);
+}
+
+/* A thick button lit from above, as kit/Feel.kt's Chunky: the face sits on a darker foot one tenth of its height deep
+   and sinks onto it when pressed. */
+.round,
+.big {
+  position: relative;
+  border-radius: 17px;
+  background: var(--foot);
+  box-shadow: 0 1px 1px rgba(9, 26, 63, 0.18), 0 3px 4px rgba(9, 26, 63, 0.14);
+  --foot: #9da6b7;
+  --rim: #ffffff;
+  --face: linear-gradient(#ffffff, #ffffff 50%, #e8e8e8);
+  --depth: 4.8px;
+  color: var(--ink);
+}
+
+.round::before,
+.big::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: var(--depth);
+  border-radius: inherit;
+  background: var(--face);
+  box-shadow: inset 0 1.5px 0 var(--rim);
+  transition: top 0.09s, bottom 0.09s;
+}
+
+.round::after,
+.big::after {
+  content: "";
+  position: absolute;
+  left: 15%;
+  top: 13%;
+  width: 24%;
+  max-width: 20px;
+  height: 3.5px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.4);
+  transition: transform 0.09s;
+}
+
+.round > *,
+.big > * {
+  position: relative;
+  z-index: 1;
+  transition: transform 0.09s;
+}
+
+.round:active:not(:disabled)::before,
+.big:active:not(:disabled)::before {
+  top: calc(var(--depth) * 0.8);
+  bottom: calc(var(--depth) * 0.2);
+}
+
+.round:active:not(:disabled) > *,
+.big:active:not(:disabled) > *,
+.round:active:not(:disabled)::after,
+.big:active:not(:disabled)::after {
+  transform: translateY(calc(var(--depth) * 0.8));
+}
+
+.round {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: var(--depth);
+}
+
+.round svg {
+  width: 22px;
+  height: 22px;
+}
+
+.big {
+  height: 60px;
+  min-width: 60px;
+  width: 100%;
+  border-radius: 22px;
+  --depth: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 26px var(--depth);
+  font: 800 24px/1 var(--display);
+}
+
+.big span {
+  padding-top: 3px;
+}
+
+.big svg {
+  width: 24px;
+  height: 24px;
+}
+
+.accent {
+  --foot: #8c2c5a;
+  --rim: #f0839d;
+  --face: linear-gradient(#e3517d, #d81b66 50%, #c4175c);
+  color: #ffffff;
+}
+
+.big.small {
+  height: 44px;
+  --depth: 4.4px;
+  font-size: 18px;
+  padding: 0 18px var(--depth);
+  width: auto;
+}
+
+/* The rules as four small pictures, the one that matters now with a pink rim. */
+.cards {
+  display: flex;
+  gap: 8px;
+}
+
+.rule {
+  flex: 1 1 0;
+  min-width: 0;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 5px;
+}
+
+.rule canvas {
+  flex: 1 1 auto;
+  min-height: 0;
+  aspect-ratio: 1;
+  max-width: 100%;
+}
+
+.rule span {
+  flex: none;
+  height: 32px;
+  margin-top: 3px;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  font: 700 14px/1.1 var(--body);
+  color: var(--ink);
+}
+
+.compact .cards {
+  gap: 6px;
+}
+
+.compact .rule {
+  border-radius: 14px;
+  padding: 4px 5px;
+}
+
+.compact .rule span {
+  height: 26px;
+  margin-top: 0;
+  font-size: 11px;
+}
+
+.speech {
+  border-radius: 20px;
+  padding: 6px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: opacity 0.16s;
+}
+
+.speech svg {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  color: var(--accent);
+}
+
+.speech p {
+  margin: 0;
+  max-height: 100%;
+  overflow: hidden;
+  font: 400 18px/1.2 var(--body);
+  color: var(--ink);
+}
+
+/* The four tools at the bottom: a round pebble, its count on a pink badge and its name below. */
+.tools {
+  display: flex;
+  justify-content: space-between;
+  transition: opacity 0.1s;
+}
+
+.tool {
+  width: 76px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.tool .ball {
+  width: 58px;
+  height: 58px;
+  border-radius: 29px;
+  background: var(--pebble);
+  box-shadow: var(--pebble-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.06s;
+}
+
+.tool:active:not(:disabled) .ball {
+  transform: translateY(2px);
+}
+
+.tool[aria-pressed="true"] .ball {
+  box-shadow: inset 0 0 0 1.5px var(--accent2), 0 0 0 1.5px var(--accent2), var(--pebble-shadow);
+}
+
+.tool .ball > * {
+  transition: opacity 0.1s;
+}
+
+.tool svg {
+  width: 29px;
+  height: 29px;
+  color: var(--accent2);
+}
+
+.tool#hint svg {
+  width: 31.4px;
+  height: 31.4px;
+  color: var(--accent);
+}
+
+.tool canvas {
+  width: 41px;
+  height: 41px;
+}
+
+.tool:disabled .ball > * {
+  opacity: 0.35;
+}
+
+.tool .badge {
+  position: absolute;
+  top: -3px;
+  left: calc(50% + 29px - 22px + 5px);
+  width: 22px;
+  height: 22px;
+  border-radius: 11px;
+  background: radial-gradient(circle, var(--accent) 0, var(--accent) 59%, #fff 60%);
+  color: #fff;
+  font: 700 12px/22px var(--body);
+  text-align: center;
+}
+
+.tool:disabled .badge {
+  opacity: 0.45;
+}
+
+.tool .label {
+  margin-top: 4px;
+  height: 20px;
+  padding: 0 9px;
+  border-radius: 10px;
+  background: var(--pebble);
+  box-shadow: var(--pebble-shadow);
+  font: 700 13px/20px var(--body);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.tool:disabled .label {
+  color: var(--muted);
+}
+
+.compact .tool .ball {
+  width: 48px;
+  height: 48px;
+  border-radius: 24px;
+}
+
+.compact .tool svg {
+  width: 24px;
+  height: 24px;
+}
+
+.compact .tool#hint svg {
+  width: 26px;
+  height: 26px;
+}
+
+.compact .tool canvas {
+  width: 34px;
+  height: 34px;
+}
+
+.compact .tool .badge {
+  width: 20px;
+  height: 20px;
+  line-height: 20px;
+  left: calc(50% + 24px - 20px + 5px);
+}
+
+.compact .tool .label {
+  height: 18px;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+/* The cards at the end of a round rise from below. */
+.card {
+  border-radius: 28px;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  opacity: 0;
+  translate: 0 60px;
+  visibility: hidden;
+  transition: opacity 0.12s, translate 0.32s cubic-bezier(0.3, 1.35, 0.5, 1), visibility 0s 0.32s;
+}
+
+.card.shown {
+  opacity: 1;
+  translate: 0 0;
+  visibility: visible;
+  transition: opacity 0.12s, translate 0.32s cubic-bezier(0.3, 1.35, 0.5, 1), visibility 0s;
+}
+
+.card h2 {
+  margin: 0;
+  font: 800 28px/32px var(--display);
+  color: var(--ink);
+  text-align: center;
+}
+
+.figures-row {
+  width: 100%;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+}
+
+.figures-row .hearts {
+  padding: 0;
+}
+
+.figures-row .hearts svg {
+  width: 26px;
+  height: 26px;
+}
+
+.card .next {
+  margin: 0;
+  font: 400 16px/1.35 var(--body);
+  color: var(--muted);
+  text-align: center;
+}
+
+.card .next button {
+  margin: 6px auto 0;
+}
+
+.card .next > span {
+  display: block;
+}
+
+.card .buttons {
+  width: 100%;
+  padding-bottom: 4px;
+}
+
+.card .more {
+  margin: -2px 0 0;
+  font: 700 15px/1.3 var(--body);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 20px;
+  text-align: center;
+}
+
+/* Buttons that read as links: the quiet ways on from a card. */
+.link {
+  font: 700 15px/1.3 var(--body);
+  color: var(--accent2);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.link:focus-visible,
+.shut:focus-visible,
+.day-row:focus-visible {
+  outline: 3px solid var(--accent2);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.install {
+  margin: -4px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.shut {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+}
+
+.shut svg {
+  width: 16px;
+  height: 16px;
+}
+
+.card a,
+#about a,
+footer a,
+.sheet a {
+  color: var(--accent2);
+}
+
+.lost-row {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.found {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 400 16px/1.4 var(--body);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.found canvas {
+  width: 26px;
+  height: 26px;
+}
+
+.share-text {
+  width: 100%;
+  min-height: 96px;
+  font: 400 15px/1.35 var(--body);
+  color: var(--ink);
+  border: 2px solid #a9c9ec;
+  border-radius: 12px;
+  padding: 8px;
+  resize: none;
+}
+
+.notice {
+  border-radius: 22px;
+  padding: 10px 12px 10px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 5;
+}
+
+.notice p {
+  flex: 1;
+  margin: 0;
+  font: 700 16px/1.3 var(--body);
+}
+
+/* Help and settings cover the game, which waits. */
+.sheet {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(22, 48, 107, 0.45);
+  animation: fade 0.16s;
+}
+
+.sheet[hidden] {
+  display: none;
+}
+
+.panel {
+  width: 420px;
+  max-width: calc((100vw - 24px) / var(--u));
+  max-height: calc((100% - 24px) / var(--u));
+  overflow: auto;
+  border-radius: 28px;
+  padding: 16px;
+  transform: scale(var(--u));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.panel h2 {
+  margin: 0;
+  font: 800 28px/32px var(--display);
+  text-align: center;
+}
+
+.rules-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rules-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 400 16px/1.35 var(--body);
+}
+
+.rules-list canvas {
+  flex: none;
+  width: 48px;
+  height: 48px;
+}
+
+.controls {
+  margin: 0;
+  font: 400 15px/1.4 var(--body);
+  color: var(--muted);
+}
+
+.controls b {
+  color: var(--ink);
+}
+
+#settings .panel {
+  width: 460px;
+  padding: 12px 12px 16px 24px;
+  gap: 0;
+}
+
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.sheet-head h2 {
+  font-size: 22px;
+  line-height: 28px;
+  text-align: left;
+}
+
+.sheet-head .round {
+  width: 44px;
+  height: 44px;
+}
+
+.switch {
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-right: 12px;
+  font: 700 16px/1.3 var(--body);
+  cursor: pointer;
+}
+
+.switch small {
+  display: block;
+  font: 400 14px/1.35 var(--body);
+  color: var(--muted);
+}
+
+.switch input {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: 52px;
+  height: 32px;
+  margin: 0;
+  border-radius: 16px;
+  border: 2px solid rgba(22, 48, 107, 0.6);
+  background: transparent;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.switch input::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  width: 16px;
+  height: 16px;
+  border-radius: 8px;
+  background: rgba(22, 48, 107, 0.6);
+  transition: left 0.15s, width 0.15s, height 0.15s, top 0.15s;
+}
+
+.switch input:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.switch input:checked::after {
+  left: 22px;
+  top: 2px;
+  width: 24px;
+  height: 24px;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.switch input:focus-visible {
+  outline: 3px solid var(--accent2);
+  outline-offset: 3px;
+}
+
+.line {
+  min-height: 60px;
+  text-align: left;
+  font: 700 16px/1.3 var(--body);
+  color: var(--ink);
+  padding-right: 12px;
+}
+
+.privacy {
+  margin: 4px 12px 0 0;
+  font: 400 14px/1.4 var(--body);
+  color: var(--muted);
+}
+
+/* The earlier puzzles: the list scrolls under a head that stays. */
+#earlier .panel {
+  width: 420px;
+  overflow: hidden;
+  padding: 12px 12px 12px 20px;
+  gap: 8px;
+}
+
+#earlier .panel > .big {
+  align-self: flex-start;
+}
+
+#earlier .privacy {
+  margin: 0 12px 2px 0;
+}
+
+.days {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  margin: 0 -4px 0 -8px;
+  padding: 0 4px 0 8px;
+  list-style: none;
+  overscroll-behavior: contain;
+}
+
+.days li + li {
+  border-top: 1px solid #d3e4f7;
+}
+
+.day-row {
+  width: 100%;
+  min-height: 48px;
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px 4px 0;
+  text-align: left;
+  font: 400 16px/1.3 var(--body);
+}
+
+.day-row b {
+  font: 800 18px/1 var(--display);
+  padding-top: 3px;
+}
+
+.day-row .mine {
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.day-row.new .mine {
+  color: var(--accent);
+}
+
+.day-row.open .mine {
+  color: var(--accent2);
+}
+
+.day-row[aria-current] {
+  background: #e6f2ff;
+  border-radius: 10px;
+}
+
+.day-row:hover {
+  background: #f0f7ff;
+  border-radius: 10px;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.noscript {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 40%;
+  text-align: center;
+  font: 700 18px/1.4 var(--body);
+}
+
+.bump {
+  animation: bump 0.34s;
+}
+
+@keyframes bump {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+}
+
+/* The article below the game. */
+#about,
+footer {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+#about {
+  padding-top: 28px;
+  padding-bottom: 8px;
+  font: 400 17px/1.6 var(--body);
+}
+
+#about h1 {
+  margin: 0 0 8px;
+  font: 800 40px/1.1 var(--display);
+}
+
+#about h2 {
+  margin: 32px 0 6px;
+  font: 800 26px/1.2 var(--display);
+}
+
+#about h3 {
+  margin: 18px 0 2px;
+  font: 700 18px/1.4 var(--body);
+}
+
+#about .lead {
+  font-size: 19px;
+  color: var(--muted);
+}
+
+#about p,
+#about ol {
+  margin: 6px 0;
+}
+
+#about li {
+  margin: 4px 0;
+}
+
+footer {
+  padding-top: 24px;
+  padding-bottom: 40px;
+  font: 400 14px/1.5 var(--body);
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card.shown,
+  .sheet,
+  .bump,
+  .speech {
+    animation: none;
+    transition: none;
+  }
+}

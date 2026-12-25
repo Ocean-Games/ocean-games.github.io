@@ -1,9 +1,9 @@
 Fonts used by Flaminook Daily
 
-fonts/display.woff2 is Baloo 2 ExtraBold, cut down to the letters the page uses.
+fonts/display.*.woff2 is Baloo 2 ExtraBold, cut down to the letters the page uses.
 Copyright 2019 The Baloo 2 Project Authors (https://github.com/EkType/Baloo2)
 
-fonts/body.woff2 and fonts/body_bold.woff2 are Nunito Regular and Bold, cut down to the letters the page uses.
+fonts/body.*.woff2 and fonts/body_bold.*.woff2 are Nunito Regular and Bold, cut down to the letters the page uses.
 Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)
 
 
