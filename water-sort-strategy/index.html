@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Water sort strategy: how to stop getting stuck</title>
+<meta name="description" content="A water sort strategy that works in any version: when to use the empty tube, a worked example, and games with unlimited undo.">
+<link rel="canonical" href="https://ocean-games.github.io/water-sort-strategy/">
+<meta name="theme-color" content="#ffc931" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#0e1f5b" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="preload" href="../assets/fonts/lilita-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ocean Games">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Water sort strategy: how to stop getting stuck">
+<meta property="og:description" content="A water sort strategy that works in any version: when to use the empty tube, a worked example, and games with unlimited undo.">
+<meta property="og:url" content="https://ocean-games.github.io/water-sort-strategy/">
+<meta property="og:image" content="https://ocean-games.github.io/assets/og/water-sort-strategy.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How to stop getting stuck in water sort">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-25">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://ocean-games.github.io/water-sort-strategy/#article",
+   "headline": "How to stop getting stuck in water sort",
+   "description": "A water sort strategy that works in any version: when to use the empty tube, a worked example, and games with unlimited undo.",
+   "image": "https://ocean-games.github.io/assets/og/water-sort-strategy.jpg",
+   "datePublished": "2026-12-25",
+   "dateModified": "2026-12-25",
+   "inLanguage": "en-GB",
+   "author": {
+    "@type": "Organization",
+    "name": "Ocean Games",
+    "url": "https://ocean-games.github.io/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://ocean-games.github.io/#studio",
+    "name": "Ocean Games",
+    "url": "https://ocean-games.github.io/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ocean-games.github.io/assets/logo-512.png",
+     "width": 512,
+     "height": 512
+    },
+    "sameAs": [
+     "https://play.google.com/store/apps/developer?id=Ocean+Games+7",
+     "https://www.youtube.com/channel/UClB1nKQ6X0Fm8PBXRbF9i8A",
+     "https://www.instagram.com/ocean_games_studio/"
+    ]
+   },
+   "mainEntityOfPage": "https://ocean-games.github.io/water-sort-strategy/",
+   "mentions": {
+    "@id": "https://ocean-games.github.io/#sodawright"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://ocean-games.github.io/#sodawright",
+   "name": "Sodawright",
+   "alternateName": "Sodawright: Soda Sort Puzzle",
+   "description": "Sort soda flavours into bottles. Undo as many pours as you like.",
+   "operatingSystem": "Android",
+   "applicationCategory": "GameApplication",
+   "url": "https://play.google.com/store/apps/details?id=app.nabeelmehar.sodawright",
+   "image": "https://ocean-games.github.io/assets/apps/sodawright-icon.webp",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@id": "https://ocean-games.github.io/#studio"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Ocean Games",
+     "item": "https://ocean-games.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "How to stop getting stuck in water sort",
+     "item": "https://ocean-games.github.io/water-sort-strategy/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="sky">
+<div class="top wrap">
+<a class="brand" href="../"><img src="../assets/fin.svg" width="48" height="48" alt="">Ocean Games</a>
+<nav aria-label="Main"><a href="../#games">Games</a><a href="../#tools">Tools</a><a href="../#guides">Guides</a></nav>
+</div>
+<div class="waves to-page" aria-hidden="true"></div>
+<div class="head wrap">
+<div><h1>How to stop getting stuck in water sort</h1>
+<p>One idea about empty tubes, a small puzzle to prove it, and five games compared.</p>
+<p class="when">By Ocean Games, <time datetime="2026-12-25">25 December 2026</time></p></div>
+<img src="../assets/apps/sodawright-screen.webp" width="360" height="800" alt="Sodawright on a phone">
+</div>
+</header>
+<main id="main" class="wrap">
+<article>
+<p class="note">We’re Ocean Games, and we make Sodawright, a soda sorting puzzle. The strategy here works in every water sort or ball sort game. Our own game, and four others, come after it.</p>
+
+<h2>The short answer</h2>
+<p>Treat an empty tube like money. Spend it only on a pour that lets you finish a colour soon. If you’re stuck, don’t restart: go back to the last time you filled an empty tube and pour something else there.</p>
+
+<h2>Before the first pour</h2>
+<p>A short look now saves a lot of undoing later. Check three things:</p>
+<ul>
+<li><strong>What’s at the bottom?</strong> The bottom layer is the last to get out. If a tube has two or three layers of one colour down there, make that tube the colour’s home and empty what’s above it.</li>
+<li><strong>Which colours are near the top?</strong> A colour with three of its four layers within reach is nearly finished. Start there.</li>
+<li><strong>How many empty spaces are there?</strong> Two empty tubes often forgive a mistake. One rarely does.</li>
+</ul>
+
+<h2>Five rules worth remembering</h2>
+<ol>
+<li><strong>Pour onto a matching colour when it’s free.</strong> It uses no empty tube, and usually uncovers something.</li>
+<li><strong>Pour whole blocks.</strong> If three layers of blue lie together but only one fits, you’ve now got blue in two places. Wait if you can.</li>
+<li><strong>Don’t move a tube that holds one colour into an empty one.</strong> Nothing has changed, except that you’ve used a turn.</li>
+<li><strong>Finish colours early.</strong> A finished tube never needs space again. An almost finished one still does.</li>
+<li><strong>Before you use the last empty tube, name the pour that will empty one again.</strong> If you can’t, look for another pour.</li>
+</ol>
+
+<h2>One puzzle, three first pours, one way out</h2>
+<p>Here’s a small one: three full tubes and one empty. No two top colours match, so your first pour has to go into the empty tube. You can pour blue, yellow or red. Which one?</p>
+<figure class="wide">
+<div class="pair">
+<svg viewBox="0 0 240 212" role="img" aria-label="Start. Tube 1: yellow, blue, blue, blue from bottom to top. Tube 2: red, yellow, yellow, yellow from bottom to top. Tube 3: red, red, blue, red from bottom to top. Tube 4: empty."><text x="120" y="17" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">Start</text><clipPath id="t50"><path d="M12 30h42v128a21 21 0 0 1-42 0Z"/></clipPath><g clip-path="url(#t50)"><rect x="12" y="145" width="42" height="34.5" fill="#FFC931"/><text x="33" y="168" text-anchor="middle" font-size="16" font-weight="700" fill="#0E1F5B">Y</text><rect x="12" y="111" width="42" height="34.5" fill="#1D63D8"/><text x="33" y="134" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">B</text><rect x="12" y="77" width="42" height="34.5" fill="#1D63D8"/><text x="33" y="100" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">B</text><rect x="12" y="43" width="42" height="34.5" fill="#1D63D8"/><text x="33" y="66" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">B</text></g><path d="M12 30v128a21 21 0 0 0 42 0V30M7 30h52" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><text x="33" y="203" text-anchor="middle" font-size="15" fill="currentColor">1</text><clipPath id="t51"><path d="M70 30h42v128a21 21 0 0 1-42 0Z"/></clipPath><g clip-path="url(#t51)"><rect x="70" y="145" width="42" height="34.5" fill="#D92B2B"/><text x="91" y="168" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">R</text><rect x="70" y="111" width="42" height="34.5" fill="#FFC931"/><text x="91" y="134" text-anchor="middle" font-size="16" font-weight="700" fill="#0E1F5B">Y</text><rect x="70" y="77" width="42" height="34.5" fill="#FFC931"/><text x="91" y="100" text-anchor="middle" font-size="16" font-weight="700" fill="#0E1F5B">Y</text><rect x="70" y="43" width="42" height="34.5" fill="#FFC931"/><text x="91" y="66" text-anchor="middle" font-size="16" font-weight="700" fill="#0E1F5B">Y</text></g><path d="M70 30v128a21 21 0 0 0 42 0V30M65 30h52" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><text x="91" y="203" text-anchor="middle" font-size="15" fill="currentColor">2</text><clipPath id="t52"><path d="M128 30h42v128a21 21 0 0 1-42 0Z"/></clipPath><g clip-path="url(#t52)"><rect x="128" y="145" width="42" height="34.5" fill="#D92B2B"/><text x="149" y="168" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">R</text><rect x="128" y="111" width="42" height="34.5" fill="#D92B2B"/><text x="149" y="134" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">R</text><rect x="128" y="77" width="42" height="34.5" fill="#1D63D8"/><text x="149" y="100" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">B</text><rect x="128" y="43" width="42" height="34.5" fill="#D92B2B"/><text x="149" y="66" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">R</text></g><path d="M128 30v128a21 21 0 0 0 42 0V30M123 30h52" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><text x="149" y="203" text-anchor="middle" font-size="15" fill="currentColor">3</text><clipPath id="t53"><path d="M186 30h42v128a21 21 0 0 1-42 0Z"/></clipPath><g clip-path="url(#t53)"></g><path d="M186 30v128a21 21 0 0 0 42 0V30M181 30h52" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><text x="207" y="203" text-anchor="middle" font-size="15" fill="currentColor">4</text></svg>
+<svg viewBox="0 0 240 212" role="img" aria-label="Blue first: solvable. Tube 1: yellow from bottom to top. Tube 2: red, yellow, yellow, yellow from bottom to top. Tube 3: red, red, blue, red from bottom to top. Tube 4: blue, blue, blue from bottom to top."><text x="120" y="17" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">Blue first: solvable</text><clipPath id="t200"><path d="M12 30h42v128a21 21 0 0 1-42 0Z"/></clipPath><g clip-path="url(#t200)"><rect x="12" y="145" width="42" height="34.5" fill="#FFC931"/><text x="33" y="168" text-anchor="middle" font-size="16" font-weight="700" fill="#0E1F5B">Y</text></g><path d="M12 30v128a21 21 0 0 0 42 0V30M7 30h52" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><text x="33" y="203" text-anchor="middle" font-size="15" fill="currentColor">1</text><clipPath id="t201"><path d="M70 30h42v128a21 21 0 0 1-42 0Z"/></clipPath><g clip-path="url(#t201)"><rect x="70" y="145" width="42" height="34.5" fill="#D92B2B"/><text x="91" y="168" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">R</text><rect x="70" y="111" width="42" height="34.5" fill="#FFC931"/><text x="91" y="134" text-anchor="middle" font-size="16" font-weight="700" fill="#0E1F5B">Y</text><rect x="70" y="77" width="42" height="34.5" fill="#FFC931"/><text x="91" y="100" text-anchor="middle" font-size="16" font-weight="700" fill="#0E1F5B">Y</text><rect x="70" y="43" width="42" height="34.5" fill="#FFC931"/><text x="91" y="66" text-anchor="middle" font-size="16" font-weight="700" fill="#0E1F5B">Y</text></g><path d="M70 30v128a21 21 0 0 0 42 0V30M65 30h52" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><text x="91" y="203" text-anchor="middle" font-size="15" fill="currentColor">2</text><clipPath id="t202"><path d="M128 30h42v128a21 21 0 0 1-42 0Z"/></clipPath><g clip-path="url(#t202)"><rect x="128" y="145" width="42" height="34.5" fill="#D92B2B"/><text x="149" y="168" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">R</text><rect x="128" y="111" width="42" height="34.5" fill="#D92B2B"/><text x="149" y="134" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">R</text><rect x="128" y="77" width="42" height="34.5" fill="#1D63D8"/><text x="149" y="100" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">B</text><rect x="128" y="43" width="42" height="34.5" fill="#D92B2B"/><text x="149" y="66" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">R</text></g><path d="M128 30v128a21 21 0 0 0 42 0V30M123 30h52" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><text x="149" y="203" text-anchor="middle" font-size="15" fill="currentColor">3</text><clipPath id="t203"><path d="M186 30h42v128a21 21 0 0 1-42 0Z"/></clipPath><g clip-path="url(#t203)"><rect x="186" y="145" width="42" height="34.5" fill="#1D63D8"/><text x="207" y="168" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">B</text><rect x="186" y="111" width="42" height="34.5" fill="#1D63D8"/><text x="207" y="134" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">B</text><rect x="186" y="77" width="42" height="34.5" fill="#1D63D8"/><text x="207" y="100" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">B</text></g><path d="M186 30v128a21 21 0 0 0 42 0V30M181 30h52" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><text x="207" y="203" text-anchor="middle" font-size="15" fill="currentColor">4</text></svg>
+<svg viewBox="0 0 240 212" role="img" aria-label="Yellow first: dead end. Tube 1: yellow, blue, blue, blue from bottom to top. Tube 2: red from bottom to top. Tube 3: red, red, blue, red from bottom to top. Tube 4: yellow, yellow, yellow from bottom to top."><text x="120" y="17" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">Yellow first: dead end</text><clipPath id="t220"><path d="M12 30h42v128a21 21 0 0 1-42 0Z"/></clipPath><g clip-path="url(#t220)"><rect x="12" y="145" width="42" height="34.5" fill="#FFC931"/><text x="33" y="168" text-anchor="middle" font-size="16" font-weight="700" fill="#0E1F5B">Y</text><rect x="12" y="111" width="42" height="34.5" fill="#1D63D8"/><text x="33" y="134" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">B</text><rect x="12" y="77" width="42" height="34.5" fill="#1D63D8"/><text x="33" y="100" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">B</text><rect x="12" y="43" width="42" height="34.5" fill="#1D63D8"/><text x="33" y="66" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">B</text></g><path d="M12 30v128a21 21 0 0 0 42 0V30M7 30h52" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><text x="33" y="203" text-anchor="middle" font-size="15" fill="currentColor">1</text><clipPath id="t221"><path d="M70 30h42v128a21 21 0 0 1-42 0Z"/></clipPath><g clip-path="url(#t221)"><rect x="70" y="145" width="42" height="34.5" fill="#D92B2B"/><text x="91" y="168" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">R</text></g><path d="M70 30v128a21 21 0 0 0 42 0V30M65 30h52" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><text x="91" y="203" text-anchor="middle" font-size="15" fill="currentColor">2</text><clipPath id="t222"><path d="M128 30h42v128a21 21 0 0 1-42 0Z"/></clipPath><g clip-path="url(#t222)"><rect x="128" y="145" width="42" height="34.5" fill="#D92B2B"/><text x="149" y="168" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">R</text><rect x="128" y="111" width="42" height="34.5" fill="#D92B2B"/><text x="149" y="134" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">R</text><rect x="128" y="77" width="42" height="34.5" fill="#1D63D8"/><text x="149" y="100" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">B</text><rect x="128" y="43" width="42" height="34.5" fill="#D92B2B"/><text x="149" y="66" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">R</text></g><path d="M128 30v128a21 21 0 0 0 42 0V30M123 30h52" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><text x="149" y="203" text-anchor="middle" font-size="15" fill="currentColor">3</text><clipPath id="t223"><path d="M186 30h42v128a21 21 0 0 1-42 0Z"/></clipPath><g clip-path="url(#t223)"><rect x="186" y="145" width="42" height="34.5" fill="#FFC931"/><text x="207" y="168" text-anchor="middle" font-size="16" font-weight="700" fill="#0E1F5B">Y</text><rect x="186" y="111" width="42" height="34.5" fill="#FFC931"/><text x="207" y="134" text-anchor="middle" font-size="16" font-weight="700" fill="#0E1F5B">Y</text><rect x="186" y="77" width="42" height="34.5" fill="#FFC931"/><text x="207" y="100" text-anchor="middle" font-size="16" font-weight="700" fill="#0E1F5B">Y</text></g><path d="M186 30v128a21 21 0 0 0 42 0V30M181 30h52" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><text x="207" y="203" text-anchor="middle" font-size="15" fill="currentColor">4</text></svg>
+</div>
+<figcaption>B is blue, Y is yellow, R is red. We checked every possible pour by computer: only blue first can still be won.</figcaption>
+</figure>
+<p>Yellow looks just as good. It’s a block of three, and it uncovers a red that matches the red on top of tube 3. But follow it on. You can pour that red, then one blue, and then nothing useful is left. No colour is finished and the empty tube is gone.</p>
+<p>Blue uncovers a lone yellow, and all three other yellows are waiting on top of tube 2. The very next pour finishes a colour. After that it solves itself:</p>
+<ol>
+<li>Three blue from tube 1 into tube 4.</li>
+<li>Three yellow from tube 2 into tube 1. Yellow is done.</li>
+<li>One red from tube 3 into tube 2.</li>
+<li>One blue from tube 3 into tube 4. Blue is done.</li>
+<li>Two red from tube 2 into tube 3. Red is done.</li>
+</ol>
+<p>So don’t ask “what can I pour next?” Ask “what does this let me finish?”</p>
+
+<h2>When you’re stuck</h2>
+<p>Undo beats restart, because most of your pours were fine. The choices that matter are the ones where you filled an empty tube. Step back to the latest of those and try a different colour. If every colour fails there, go to the one before.</p>
+<p>That only works if the game lets you undo freely, so look for it on the store page before you install.</p>
+
+<h2>Five sort games compared</h2>
+<div class="wide">
+<table class="compare" role="table">
+<caption>What each game’s Google Play page says, read on 25 December 2026. The price is for the US store.</caption>
+<thead role="rowgroup"><tr role="row"><th role="columnheader">Game</th><th role="columnheader">Undo and rescue</th><th role="columnheader">Good to know</th><th role="columnheader">Cost and ads</th></tr></thead>
+<tbody role="rowgroup">
+<tr class="mine" role="row"><th role="rowheader" scope="row"><a href="https://play.google.com/store/apps/details?id=app.nabeelmehar.sodawright&amp;referrer=utm_source%3Dsite%26utm_medium%3Darticle%26utm_campaign%3Dsodawright">Sodawright</a> (ours)</th><td role="cell" data-l="Undo and rescue">Unlimited undo, restart, one spare bottle per order</td><td role="cell" data-l="Good to know">3 to 10 flavours, each with its own mark; says when no useful pour is left; offline</td><td role="cell" data-l="Cost and ads">Free, no ads label</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><a href="https://play.google.com/store/apps/details?id=com.noforcedads.yogurtsort">Water Sort – N.F.A.</a></th><td role="cell" data-l="Undo and rescue">Undo and reset as often as you want; can show a solution</td><td role="cell" data-l="Good to know">Fruit icons, high contrast, several modes; offline</td><td role="cell" data-l="Cost and ads">Free, no forced ads; has the ads and in-app purchases labels</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><a href="https://play.google.com/store/apps/details?id=com.spicags.ballsort">Balls Puzzle</a></th><td role="cell" data-l="Undo and rescue">Step back one by one, restart, add a tube</td><td role="cell" data-l="Good to know">Balls instead of water; no time limit; offline</td><td role="cell" data-l="Cost and ads">Free with ads</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><a href="https://play.google.com/store/apps/details?id=com.IQPuzzlesGames.WaterSortColorPuzzlePro">Color Puzzle Pro</a></th><td role="cell" data-l="Undo and rescue">Undo isn’t mentioned</td><td role="cell" data-l="Good to know">1,000 levels; offline</td><td role="cell" data-l="Cost and ads">$2.99, no ads between levels; has the in-app purchases label</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><a href="https://play.google.com/store/apps/details?id=com.gma.water.sort.puzzle">Water Sort Puzzle by IEC</a></th><td role="cell" data-l="Undo and rescue">Restart freely; undo isn’t mentioned</td><td role="cell" data-l="Good to know">Offline</td><td role="cell" data-l="Cost and ads">Free with ads; in-app purchases</td></tr>
+</tbody></table>
+</div>
+
+<section class="ours wide" style="--c:#C22A1E;--t:#FFFFFF;--b:#C22A1E">
+<header><img src="../assets/apps/sodawright-icon.webp" width="144" height="144" alt=""><h2>Sodawright</h2></header>
+<div class="text">
+<p>Same idea, with syrup in glass bottles. Fill one with a single flavour and a marble drops in to seal it. Later orders bring jars that take only their own flavour, iced bottles and layers hidden under brown paper.</p>
+<p>You can undo every pour, restart, or add one spare bottle per order, and none of it costs coins. There’s no timer, move limit or score, and your board is saved after every pour.</p>
+</div>
+<p><a class="button" href="https://play.google.com/store/apps/details?id=app.nabeelmehar.sodawright&amp;referrer=utm_source%3Dsite%26utm_medium%3Darticle%26utm_campaign%3Dsodawright">Get Sodawright on Google Play</a></p>
+<ul class="shots">
+<li><img src="../assets/apps/sodawright-1.webp" width="540" height="960" loading="lazy" alt="Syrup pours into a giant bottle between shelves of sorted flavours"></li>
+<li><img src="../assets/apps/sodawright-2.webp" width="540" height="960" loading="lazy" alt="Two big jars on the shelf, each taking its own flavour"></li>
+<li><img src="../assets/apps/sodawright-3.webp" width="540" height="960" loading="lazy" alt="Bottles with layers hidden behind question marks"></li>
+</ul>
+</section>
+
+<h2>Where another game beats ours</h2>
+<p>If you want to see a full solution when you give up, choose N.F.A., which says it can show one for every level. It has a high contrast mode too. If you prefer balls to liquid, Balls Puzzle does that. Ours is the better pick if you want unlimited undo, no ads label and nothing to buy in the same game.</p>
+
+<h2>How we checked</h2>
+<p class="small">On 25 December 2026 we read each app’s page on Google Play in US English. What we say about other people’s apps comes from those pages. We haven’t tested them by hand. Prices, ads and features can change, so look at the page again before you install.</p>
+<h2>More guides</h2>
+<ul class="guides more">
+<li><img src="../assets/apps/mattopolis-icon.webp" width="144" height="144" loading="lazy" alt=""><div><a href="../tower-stacking-game/">Which tower stacking game should you play?</a><p>Three kinds, six apps, and how to build higher in any of them.</p></div></li>
+<li><img src="../assets/apps/mattopolis-icon.webp" width="144" height="144" loading="lazy" alt=""><div><a href="../offline-games-without-ads/">Offline games without ads, and how to be sure</a><p>How to check any game before a trip, and twelve to choose from.</p></div></li>
+<li><img src="../assets/apps/slingtail-icon.webp" width="144" height="144" loading="lazy" alt=""><div><a href="../puzzle-games-no-timer/">Puzzle games with no timer and no rush</a><p>Nine calm games, and what besides a clock can rush you.</p></div></li>
+</ul>
+</article>
+</main>
+<div class="shore" aria-hidden="true"></div>
+<footer><div class="wrap">
+<ul>
+<li><a href="https://play.google.com/store/apps/developer?id=Ocean+Games+7">All our apps</a></li>
+<li><a href="https://www.youtube.com/channel/UClB1nKQ6X0Fm8PBXRbF9i8A">YouTube</a></li>
+<li><a href="https://www.instagram.com/ocean_games_studio/">Instagram</a></li>
+</ul>
+<p>Ocean Games makes small games and tools for Android.</p>
+<p>This site has no ads, cookies or scripts. Links to our own apps carry a tag that tells us a visit to Google Play came from here.</p>
+<p>Other apps’ names belong to their owners, who have nothing to do with this site. Google Play is a trademark of Google LLC.</p>
+</div></footer>
+</body>
+</html>
