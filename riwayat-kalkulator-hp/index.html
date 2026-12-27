@@ -1,7 +1,17 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cara melihat riwayat kalkulator di HP Android dan iPhone</title>
-<script>location.replace("https://ocean-games.pages.dev"+location.pathname+location.search+location.hash)</script>
+<script>
+// To the same page at the new address, with the saved game if there is one.
+(function () {
+  var N = "https://ocean-games.pages.dev", to = location.pathname + location.search + location.hash, s = {}, n = 0, d = "";
+  try {
+    for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (/^(jodhana|pali|mattopolis|flaminook)/.test(k) && !/\.(open|fell)$/.test(k)) { s[k] = localStorage.getItem(k); n++; } }
+    if (n) d = encodeURIComponent(JSON.stringify(s));
+  } catch (e) { d = ""; }
+  location.replace(d && d.length < 3e5 ? N + "/move#" + encodeURIComponent(to) + "&" + d : N + to);
+})();
+</script>
 <noscript><meta http-equiv="refresh" content="1;url=https://ocean-games.pages.dev/riwayat-kalkulator-hp/"></noscript>
 <link rel="canonical" href="https://ocean-games.pages.dev/riwayat-kalkulator-hp/">
 <meta name="description" content="Cara melihat riwayat kalkulator di HP Samsung, Xiaomi, OPPO, vivo, iPhone, dan Casio, dan apa yang bisa dilakukan kalau riwayatnya sudah dihapus.">
